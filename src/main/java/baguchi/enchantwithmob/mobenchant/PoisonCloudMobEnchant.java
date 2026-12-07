@@ -28,12 +28,12 @@ public class PoisonCloudMobEnchant extends MobEnchant {
 
     @Override
     public int getMinEnchantability(int enchantmentLevel) {
-        return 20;
+        return 5 + (enchantmentLevel - 1) * 10;
     }
 
     @Override
     public int getMaxEnchantability(int enchantmentLevel) {
-        return 50;
+        return this.getMinEnchantability(enchantmentLevel) + 30;
     }
 
     @Override

@@ -26,7 +26,7 @@ public class DeflectMobEnchant extends MobEnchant {
 
     @Override
     public int getMaxEnchantability(int enchantmentLevel) {
-        return this.getMinEnchantability(enchantmentLevel) + 30;
+        return this.getMinEnchantability(enchantmentLevel) + 40;
     }
 
     @SubscribeEvent
