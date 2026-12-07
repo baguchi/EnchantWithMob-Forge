@@ -12,6 +12,6 @@ public class ToughMobEnchant extends MobEnchant {
 
     @Override
     public int getMaxEnchantability(int enchantmentLevel) {
-        return this.getMinEnchantability(enchantmentLevel) + 20;
+        return this.getMinEnchantability(enchantmentLevel) + 30;
     }
 }
