@@ -20,12 +20,13 @@ public class MobEnchantMargeEvent {
         LivingEntity livingEntity = event.getEntity();
         LivingEntity outcome = event.getOutcome();
 
-        if (outcome instanceof IEnchantCap cap) {
+        if (outcome instanceof IEnchantCap capOutcome) {
             if (livingEntity instanceof IEnchantCap livingCap) {
                 if (livingCap.getEnchantCap().hasEnchant()) {
                     for (MobEnchantHandler mobEnchantHandler : livingCap.getEnchantCap().getMobEnchants()) {
-                        cap.getEnchantCap().addMobEnchant(outcome, mobEnchantHandler.getMobEnchant(), mobEnchantHandler.getEnchantLevel());
+                        capOutcome.getEnchantCap().addMobEnchant(outcome, mobEnchantHandler.getMobEnchant(), mobEnchantHandler.getEnchantLevel());
                     }
+                    capOutcome.getEnchantCap().setEnchantType(outcome, livingCap.getEnchantCap().getMobEnchantType(livingEntity).getKey());
                 }
             }
         }
@@ -36,12 +37,13 @@ public class MobEnchantMargeEvent {
         LivingEntity livingEntity = event.getParent();
         List<Mob> children = event.getChildren();
         for (Mob outcome : children) {
-            if (outcome instanceof IEnchantCap cap) {
+            if (outcome instanceof IEnchantCap capOutcome) {
                 if (livingEntity instanceof IEnchantCap livingCap) {
                     if (livingCap.getEnchantCap().hasEnchant()) {
                         for (MobEnchantHandler mobEnchantHandler : livingCap.getEnchantCap().getMobEnchants()) {
-                            cap.getEnchantCap().addMobEnchant(outcome, mobEnchantHandler.getMobEnchant(), mobEnchantHandler.getEnchantLevel());
+                            capOutcome.getEnchantCap().addMobEnchant(outcome, mobEnchantHandler.getMobEnchant(), mobEnchantHandler.getEnchantLevel());
                         }
+                        capOutcome.getEnchantCap().setEnchantType(outcome, livingCap.getEnchantCap().getMobEnchantType(livingEntity).getKey());
                     }
                 }
             }
