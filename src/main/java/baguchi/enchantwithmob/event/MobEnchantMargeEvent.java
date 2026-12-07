@@ -28,7 +28,7 @@ public class MobEnchantMargeEvent {
             for (MobEnchantContent mobEnchantContent : attachment.getMobEnchants()) {
                 outcomeAttachment.addMobEnchant(outcome, mobEnchantContent.getMobEnchant(), mobEnchantContent.getEnchantLevel());
             }
-            outcomeAttachment.setEnchantType(outcome, outcomeAttachment.getMobEnchantTypeKey());
+            outcomeAttachment.setEnchantType(outcome, attachment.getMobEnchantTypeKey());
         }
     }
 
@@ -44,7 +44,7 @@ public class MobEnchantMargeEvent {
                 for (MobEnchantContent mobEnchantContent : attachment.getMobEnchants()) {
                     outcomeAttachment.addMobEnchant(outcome, mobEnchantContent.getMobEnchant(), mobEnchantContent.getEnchantLevel());
                 }
-                outcomeAttachment.setEnchantType(outcome, outcomeAttachment.getMobEnchantTypeKey());
+                outcomeAttachment.setEnchantType(outcome, attachment.getMobEnchantTypeKey());
             }
 
         }
