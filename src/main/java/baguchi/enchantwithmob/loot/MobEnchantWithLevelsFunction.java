@@ -60,7 +60,7 @@ public class MobEnchantWithLevelsFunction extends LootItemConditionalFunction {
     public ItemStack run(ItemStack stack, LootContext context) {
         RandomSource randomsource = context.getRandom();
         RegistryAccess registryaccess = context.getLevel().registryAccess();
-        return MobEnchantUtils.addRandomEnchantmentToItemStack(randomsource, registryaccess, stack, this.levels.getInt(context), this.options.map(HolderSet::stream)
+		return MobEnchantUtils.addRandomEnchantmentToItemStack(randomsource, registryaccess, stack, this.levels.getInt(context), 1, this.options.map(HolderSet::stream)
                 .orElseGet(() -> context.getLevel().registryAccess().lookupOrThrow(MobEnchants.MOB_ENCHANT_REGISTRY).listElements().map(p_344499_ -> (Holder<MobEnchant>) p_344499_)));
     }
 

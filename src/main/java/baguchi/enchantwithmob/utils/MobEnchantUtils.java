@@ -234,7 +234,7 @@ public class MobEnchantUtils {
 	 * @param level        max limit level MobEnchant
 	 */
 	public static boolean addRandomEnchantmentToEntity(LivingEntity livingEntity, IEnchantCap capability, RandomSource random, int level, TagKey<MobEnchant> mobEnchantTagKey) {
-		List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, mobEnchantTagKey);
+        List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, (int) Mth.clamp(livingEntity.getMaxHealth() / 4, 1, 20), mobEnchantTagKey);
 		;
 
 		boolean flag = false;
@@ -269,7 +269,7 @@ public class MobEnchantUtils {
 	 * @param level        max limit level MobEnchant
 	 */
 	public static boolean addUnstableRandomEnchantmentToEntity(LivingEntity livingEntity, LivingEntity ownerEntity, IEnchantCap capability, RandomSource random, int level, TagKey<MobEnchant> mobEnchantTagKey) {
-		List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, mobEnchantTagKey);
+        List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, (int) Mth.clamp(livingEntity.getMaxHealth() / 4, 1, 20), mobEnchantTagKey);
 
 		boolean flag = false;
 
@@ -294,19 +294,19 @@ public class MobEnchantUtils {
 		return addUnstableRandomEnchantmentToEntity(livingEntity, ownerEntity, capability, random, level, ModTags.MobEnchantTags.RANDOM_SPAWN);
 	}
 
-	public static List<MobEnchantmentData> getSpawnEnchantmentList(RegistryAccess registryAccess, RandomSource random, int cost, TagKey<MobEnchant> mobEnchantTagKey) {
+    public static List<MobEnchantmentData> getSpawnEnchantmentList(RegistryAccess registryAccess, RandomSource random, int level, int cost, TagKey<MobEnchant> mobEnchantTagKey) {
 		Optional<HolderSet.Named<MobEnchant>> optional = registryAccess.lookupOrThrow(MobEnchants.MOB_ENCHANT_REGISTRY).get(mobEnchantTagKey);
 		if (optional.isEmpty()) {
 			return List.of();
 		} else {
-			List<MobEnchantmentData> list = MobEnchantUtils.buildEnchantmentList(registryAccess, random, cost, optional.get().stream());
+            List<MobEnchantmentData> list = MobEnchantUtils.buildEnchantmentList(registryAccess, random, level, cost, optional.get().stream());
 
 			return list;
 		}
 	}
 
-	public static ItemStack addRandomEnchantmentToItemStack(RandomSource random, RegistryAccess registryAccess, ItemStack stack, int level, Stream<Holder<MobEnchant>> possibleEnchantments) {
-		List<MobEnchantmentData> list = buildEnchantmentList(registryAccess, random, level, possibleEnchantments);
+    public static ItemStack addRandomEnchantmentToItemStack(RandomSource random, RegistryAccess registryAccess, ItemStack stack, int level, int cost, Stream<Holder<MobEnchant>> possibleEnchantments) {
+        List<MobEnchantmentData> list = buildEnchantmentList(registryAccess, random, level, cost, possibleEnchantments);
 
 		for (MobEnchantmentData enchantmentdata : list) {
 			enchant(enchantmentdata.enchantment, stack, enchantmentdata.enchantmentLevel);
@@ -372,9 +372,9 @@ public class MobEnchantUtils {
 	/*
 	 * build MobEnchantment list like vanilla's enchantment
 	 */
-	public static List<MobEnchantmentData> buildEnchantmentList(RegistryAccess registry, RandomSource randomIn, int level, Stream<Holder<MobEnchant>> possibleEnchantments) {
+    public static List<MobEnchantmentData> buildEnchantmentList(RegistryAccess registry, RandomSource randomIn, int level, int cost, Stream<Holder<MobEnchant>> possibleEnchantments) {
 		List<MobEnchantmentData> list = Lists.newArrayList();
-		int i = 1; //Cost
+        int i = cost; //Cost
 		if (i <= 0) {
 			return list;
 		} else {
