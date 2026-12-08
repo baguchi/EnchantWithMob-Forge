@@ -12,6 +12,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -21,8 +22,9 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class MobEnchantWithLevelsFunction extends LootItemConditionalFunction {
+public class MobEnchantWithLevelsFunction extends LootItemConditionalFunction.ContextUser {
 	public static final MapCodec<MobEnchantWithLevelsFunction> CODEC = RecordCodecBuilder.mapCodec(
 			p_344692_ -> commonFields(p_344692_)
 					.and(
@@ -44,7 +46,7 @@ public class MobEnchantWithLevelsFunction extends LootItemConditionalFunction {
 
 
 	@Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+	public MapCodec<? extends ContextUser> codec() {
         return CODEC;
 	}
 
@@ -62,6 +64,11 @@ public class MobEnchantWithLevelsFunction extends LootItemConditionalFunction {
 	public static MobEnchantWithLevelsFunction.Builder enchantWithLevels(HolderLookup.Provider registries, Holder<ContextIntProvider> levels) {
 		return new MobEnchantWithLevelsFunction.Builder(levels)
 				.fromOptions(registries.lookupOrThrow(MobEnchants.MOB_ENCHANT_REGISTRY).getOrThrow(ModTags.MobEnchantTags.RANDOM_LOOT));
+	}
+
+	@Override
+	public Set<ContextKey<?>> getRequiredParams() {
+		return Set.of();
 	}
 
 	public static class Builder extends LootItemConditionalFunction.Builder<MobEnchantWithLevelsFunction.Builder> {

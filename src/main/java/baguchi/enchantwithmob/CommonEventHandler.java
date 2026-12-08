@@ -21,7 +21,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.InteractionResult;
@@ -72,17 +71,17 @@ public class CommonEventHandler {
                         float difficultScale = serverLevel.getCurrentDifficultyAt(living.blockPosition()).getEffectiveDifficulty() - 0.2F;
                         switch (world.getDifficulty()) {
                             case EASY:
-                                i = (int) Mth.clamp((5 + world.getRandom().nextInt(10)) * difficultScale, 1, 30);
+                                i = (int) Math.clamp((5 + world.getRandom().nextInt(10)) * difficultScale, 1, 30);
 
                                 MobEnchantUtils.addRandomEnchantmentToEntity(living, attachment, world.getRandom(), i);
                                 break;
                             case NORMAL:
-                                i = (int) Mth.clamp((5 + world.getRandom().nextInt(15)) * difficultScale, 1, 60);
+                                i = (int) Math.clamp((5 + world.getRandom().nextInt(15)) * difficultScale, 1, 60);
 
                                 MobEnchantUtils.addRandomEnchantmentToEntity(living, attachment, world.getRandom(), i);
                                 break;
                             case HARD:
-                                i = (int) Mth.clamp((5 + world.getRandom().nextInt(20)) * difficultScale, 1, 100);
+                                i = (int) Math.clamp((5 + world.getRandom().nextInt(20)) * difficultScale, 1, 100);
 
                                 MobEnchantUtils.addRandomEnchantmentToEntity(living, attachment, world.getRandom(), i);
                                 break;
@@ -97,17 +96,17 @@ public class CommonEventHandler {
                         float difficultScale = serverLevel.getCurrentDifficultyAt(living.blockPosition()).getEffectiveDifficulty() - 0.2F;
                         switch (world.getDifficulty()) {
                             case EASY:
-                                i = (int) Mth.clamp((5 + world.getRandom().nextInt(5)) * difficultScale, 1, 20);
+                                i = (int) Math.clamp((5 + world.getRandom().nextInt(5)) * difficultScale, 1, 20);
 
                                 MobEnchantUtils.addRandomEnchantmentToEntity(living, attachment, world.getRandom(), i);
                                 break;
                             case NORMAL:
-                                i = (int) Mth.clamp((5 + world.getRandom().nextInt(5)) * difficultScale, 1, 40);
+                                i = (int) Math.clamp((5 + world.getRandom().nextInt(5)) * difficultScale, 1, 40);
 
                                 MobEnchantUtils.addRandomEnchantmentToEntity(living, attachment, world.getRandom(), i);
                                 break;
                             case HARD:
-                                i = (int) Mth.clamp((5 + world.getRandom().nextInt(10)) * difficultScale, 1, 50);
+                                i = (int) Math.clamp((5 + world.getRandom().nextInt(10)) * difficultScale, 1, 50);
 
                                 MobEnchantUtils.addRandomEnchantmentToEntity(living, attachment, world.getRandom(), i);
                                 break;
@@ -146,17 +145,17 @@ public class CommonEventHandler {
                                     difficultScale = flag ? 1.0F : difficultScale;
                                     switch (world.getDifficulty()) {
                                         case EASY:
-                                            i = (int) Mth.clamp((5 + world.getRandom().nextInt(5)) * difficultScale * scale, 1, 20);
+                                            i = (int) Math.clamp((5 + world.getRandom().nextInt(5)) * difficultScale * scale, 1, 20);
 
                                             MobEnchantUtils.addRandomEnchantmentToEntity(livingEntity, attachment, world.getRandom(), i);
                                             break;
                                         case NORMAL:
-                                            i = (int) Mth.clamp((5 + world.getRandom().nextInt(5)) * difficultScale * scale, 1, 30);
+                                            i = (int) Math.clamp((5 + world.getRandom().nextInt(5)) * difficultScale * scale, 1, 30);
 
                                             MobEnchantUtils.addRandomEnchantmentToEntity(livingEntity, attachment, world.getRandom(), i);
                                             break;
                                         case HARD:
-                                            i = (int) Mth.clamp((5 + world.getRandom().nextInt(10)) * difficultScale * scale, 1, 40);
+                                            i = (int) Math.clamp((5 + world.getRandom().nextInt(10)) * difficultScale * scale, 1, 40);
 
                                             MobEnchantUtils.addRandomEnchantmentToEntity(livingEntity, attachment, world.getRandom(), i);
                                             break;
@@ -464,7 +463,7 @@ public class CommonEventHandler {
                 i += k;
                 itemstack1.remove(DataComponents.CUSTOM_NAME);
             }
-            int k2 = i <= 0 ? 0 : (int) Mth.clamp(j + (long) i, 0L, 2147483647L);
+            int k2 = i <= 0 ? 0 : (int) Math.clamp(j + (long) i, 0L, 2147483647L);
             event.setXpCost(k2);
             if (i <= 0) {
                 itemstack1 = ItemStack.EMPTY;

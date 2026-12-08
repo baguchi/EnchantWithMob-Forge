@@ -5,7 +5,6 @@ import baguchi.enchantwithmob.attachment.MobEnchantAttachment;
 import baguchi.enchantwithmob.attachment.MobEnchantContent;
 import baguchi.enchantwithmob.registry.ModAttachments;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -13,7 +12,7 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 
 public class MobEnchantOverlay implements GuiLayer {
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker partialTick) {
+    public void render(GuiGraphicsExtractor guiGraphics) {
         Minecraft mc = Minecraft.getInstance();
 
         if (mc.options.getCameraType().isMirrored() && !mc.gui.hud.isHidden()) {

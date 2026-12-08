@@ -362,7 +362,7 @@ public class Enchanter extends SpellcasterIllager {
         }
 
         protected SoundEvent getSpellPrepareSound() {
-            return SoundEvents.BOOK_PAGE_TURN;
+            return SoundEvents.BOOK_PAGE_TURN.value();
         }
 
         protected SpellcasterIllager.IllagerSpell getSpell() {

@@ -2,7 +2,7 @@ package baguchi.enchantwithmob.data.resources.registries;
 
 import baguchi.enchantwithmob.EnchantWithMob;
 import baguchi.enchantwithmob.api.MobEnchantType;
-import baguchi.enchantwithmob.client.ModParticles;
+import baguchi.enchantwithmob.registry.ModParticles;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,7 +26,7 @@ public class MobEnchantTypes {
         context.register(NORMAL, new MobEnchantType(
                 ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR,
                 1F,
-                Optional.of(ModParticles.ENCHANT.get())
+                Optional.of((net.minecraft.core.particles.ParticleOptions) ModParticles.ENCHANT.get())
         ));
         context.register(ANCIENT, new MobEnchantType(
                 Identifier.fromNamespaceAndPath(EnchantWithMob.MODID, "textures/entity/ancient_glint.png"),

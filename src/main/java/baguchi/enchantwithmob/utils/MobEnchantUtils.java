@@ -19,7 +19,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedRandom;
 import net.minecraft.world.damagesource.DamageSource;
@@ -219,7 +218,7 @@ public class MobEnchantUtils {
      * @param level        max limit level MobEnchant
      */
     public static boolean addRandomEnchantmentToEntity(LivingEntity livingEntity, MobEnchantAttachment attachment, RandomSource random, int level, TagKey<MobEnchant> mobEnchantTagKey) {
-        List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, (int) (Mth.clamp(livingEntity.getMaxHealth() / 4F, 1, 20)), mobEnchantTagKey);
+        List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, (int) (Math.clamp(livingEntity.getMaxHealth() / 4F, 1, 20)), mobEnchantTagKey);
         ;
 
         boolean flag = false;
@@ -254,7 +253,7 @@ public class MobEnchantUtils {
      * @param level        max limit level MobEnchant
      */
     public static boolean addUnstableRandomEnchantmentToEntity(LivingEntity livingEntity, LivingEntity ownerEntity, MobEnchantAttachment attachment, RandomSource random, int level, TagKey<MobEnchant> mobEnchantTagKey) {
-        List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, (int) (Mth.clamp(livingEntity.getMaxHealth() / 4F, 1, 20)), mobEnchantTagKey);
+        List<MobEnchantmentData> list = getSpawnEnchantmentList(livingEntity.registryAccess(), random, level, (int) (Math.clamp(livingEntity.getMaxHealth() / 4F, 1, 20)), mobEnchantTagKey);
 
         boolean flag = false;
 
@@ -365,7 +364,7 @@ public class MobEnchantUtils {
         } else {
             level = level + 1 + randomIn.nextInt(i / 4 + 1) + randomIn.nextInt(i / 4 + 1);
             float f = (randomIn.nextFloat() + randomIn.nextFloat() - 1.0F) * 0.15F;
-            level = Mth.clamp(Math.round((float) level + (float) level * f), 1, Integer.MAX_VALUE);
+            level = Math.clamp(Math.round((float) level + (float) level * f), 1, Integer.MAX_VALUE);
             List<MobEnchantmentData> list1 = getAvailableEnchantmentResults(level, possibleEnchantments);
             if (!list1.isEmpty()) {
                 WeightedRandom.getRandomItem(randomIn, list1, MobEnchantmentData::weight).ifPresent(list::add);

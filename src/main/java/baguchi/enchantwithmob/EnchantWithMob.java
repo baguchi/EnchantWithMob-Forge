@@ -2,7 +2,8 @@ package baguchi.enchantwithmob;
 
 import baguchi.enchantwithmob.api.MobEnchantEye;
 import baguchi.enchantwithmob.api.MobEnchantType;
-import baguchi.enchantwithmob.client.ModParticles;
+import baguchi.enchantwithmob.client.ModEntityRenderers;
+import baguchi.enchantwithmob.client.ModParticleSpriteSets;
 import baguchi.enchantwithmob.command.MobEnchantingCommand;
 import baguchi.enchantwithmob.data.resources.registries.MobEnchantEyes;
 import baguchi.enchantwithmob.data.resources.registries.MobEnchantTypes;
@@ -47,8 +48,7 @@ public class EnchantWithMob {
 		modEventBus.addListener(NewDatapackRegistryEvent.class, event -> event.worldRegistry(MobEnchantEyes.MOB_ENCHANT_EYE_REGISTRY_KEY, MobEnchantEye.DIRECT_CODEC, MobEnchantEye.DIRECT_CODEC));
 		modEventBus.addListener(NewDatapackRegistryEvent.class, event -> event.worldRegistry(MobEnchantTypes.MOB_ENCHANT_TYPE_REGISTRY_KEY, MobEnchantType.DIRECT_CODEC, MobEnchantType.DIRECT_CODEC));
 
-
-        ModEntities.ENTITIES_REGISTRY.register(modEventBus);
+		ModEntities.ENTITIES_REGISTRY.register(modEventBus);
         ModDataCompnents.DATA_COMPONENT_TYPES.register(modEventBus);
 		ModItems.ITEM_REGISTRY.register(modEventBus);
 		ModLootItemFunctions.LOOT_REGISTRY.register(modEventBus);
@@ -58,6 +58,11 @@ public class EnchantWithMob {
 		MobEnchants.MOB_ENCHANT.register(modEventBus);
 
 		NeoForge.EVENT_BUS.addListener(this::registerCommands);
+
+		if (dist.isClient()) {
+			ModEntityRenderers.ENTITIES_RENDER_REGISTRY.register(modEventBus);
+			ModParticleSpriteSets.PARTICLE_SPRITE_SETS.register(modEventBus);
+		}
 
 
 		modContainer.registerConfig(ModConfig.Type.LOCAL, EnchantConfig.COMMON_SPEC);

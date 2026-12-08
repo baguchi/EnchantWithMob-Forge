@@ -6,7 +6,6 @@ import baguchi.enchantwithmob.message.SoulParticleMessage;
 import baguchi.enchantwithmob.registry.MobEnchants;
 import baguchi.enchantwithmob.registry.ModAttachments;
 import baguchi.enchantwithmob.utils.MobEnchantUtils;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -41,7 +40,7 @@ public class SoulStealMobEnchant extends MobEnchant {
             if (attachmentAttacker.hasEnchant()) {
                 int enchantLevel = MobEnchantUtils.getMobEnchantLevelFromHandler(attachmentAttacker.getMobEnchants(), MobEnchants.SOUL_STEAL.key());
                 if (enchantLevel > 0) {
-                    attacker.heal(Mth.clamp(enchantLevel, 0, entity.getMaxHealth()));
+                    attacker.heal(Math.clamp(enchantLevel, 0, entity.getMaxHealth()));
                     if (!entity.level().isClientSide()) {
                         SoulParticleMessage message = new SoulParticleMessage(entity);
                         PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, message);

@@ -54,6 +54,6 @@ public class FireAspectMobEnchant extends MobEnchant {
 
     @Override
     public boolean isCompatibleMob(LivingEntity livingEntity) {
-        return super.isCompatibleMob(livingEntity) && !livingEntity.getType().builtInRegistryHolder().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES);
+        return super.isCompatibleMob(livingEntity) && !livingEntity.getType().builtInRegistryHolder().is(EntityTypeTags.IMMUNE_TO_FREEZING);
     }
 }

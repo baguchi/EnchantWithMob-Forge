@@ -7,15 +7,16 @@ import baguchi.enchantwithmob.mobenchant.MobEnchant;
 import baguchi.enchantwithmob.registry.MobEnchants;
 import baguchi.enchantwithmob.registry.ModAttachments;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -35,20 +36,20 @@ public class MobEnchantingCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 
         LiteralArgumentBuilder<CommandSourceStack> enchantCommand = Commands.literal("mob_enchanting")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
         enchantCommand.then(Commands.literal("clear").then(Commands.argument("target", EntityArgument.entity()).executes((ctx) -> {
             return setClear(ctx.getSource(), EntityArgument.getEntity(ctx, "target"));
         }))).then(Commands.literal("give").then(Commands.argument("target", EntityArgument.entity())
-                .then(Commands.argument("mob_enchantment", ResourceKeyArgument.key(MobEnchants.MOB_ENCHANT_REGISTRY)).executes((p_198357_0_) -> setMobEnchants(p_198357_0_.getSource(), EntityArgument.getEntity(p_198357_0_, "target"), getMobEnchant(p_198357_0_, "mob_enchantment"), 1))
-                        .then(Commands.argument("level", IntegerArgumentType.integer(1)).executes((p_198357_0_) -> setMobEnchants(p_198357_0_.getSource(), EntityArgument.getEntity(p_198357_0_, "target"), getMobEnchant(p_198357_0_, "mob_enchantment"), IntegerArgumentType.getInteger(p_198357_0_, "level")))))));
+                .then(Commands.argument("mob_enchantment", ResourceArgument.resource(MobEnchants.MOB_ENCHANT_REGISTRY)).executes((p_198357_0_) -> setMobEnchants(p_198357_0_.getSource(), EntityArgument.getEntity(p_198357_0_, "target"), getMobEnchant(p_198357_0_, "mob_enchantment"), 1))
+                        .then(Commands.argument("level", IntegerArgument.integer(1)).executes((p_198357_0_) -> setMobEnchants(p_198357_0_.getSource(), EntityArgument.getEntity(p_198357_0_, "target"), getMobEnchant(p_198357_0_, "mob_enchantment"), IntegerArgument.getInteger(p_198357_0_, "level")))))));
 
         dispatcher.register(enchantCommand);
 
         LiteralArgumentBuilder<CommandSourceStack> mobEnchantType = Commands.literal("mob_enchant_type")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
 
-        mobEnchantType.then(Commands.argument("target", EntityArgument.entity()).then(Commands.argument("mob_enchant_type", ResourceKeyArgument.key(MobEnchantTypes.MOB_ENCHANT_TYPE_REGISTRY_KEY)).executes((ctx) -> {
+        mobEnchantType.then(Commands.argument("target", EntityArgument.entity()).then(Commands.argument("mob_enchant_type", ResourceArgument.resource(MobEnchantTypes.MOB_ENCHANT_TYPE_REGISTRY_KEY)).executes((ctx) -> {
             return setMobEnchantType(ctx.getSource(), EntityArgument.getEntity(ctx, "target"), getMobEnchantType(ctx, "mob_enchant_type"));
         })));
 
@@ -141,7 +142,7 @@ public class MobEnchantingCommand {
                         MobEnchantAttachment attachment = entity.getData(ModAttachments.MOB_ENCHANTS);
 
                         attachment.addMobEnchant((LivingEntity) entity, mobEnchant, level);
-                        commandStack.sendSuccess(() -> Component.translatable("commands.enchantwithmob.mob_enchanting.set_enchant", entity.getDisplayName(), commandStack.registryAccess().lookupOrThrow(MobEnchants.MOB_ENCHANT_REGISTRY).getKey(mobEnchant.value()).toString()), true);
+                        commandStack.sendSuccess(() -> Component.translatable("commands.enchantwithmob.mob_enchanting.set_enchant", entity.getDisplayName(), commandStack.holderLookups().lookupOrThrow(MobEnchants.MOB_ENCHANT_REGISTRY).get(mobEnchant.key()).toString()), true);
                         return 1;
                     }
                 } else {

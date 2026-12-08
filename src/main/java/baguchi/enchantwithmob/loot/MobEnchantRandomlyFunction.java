@@ -16,6 +16,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -26,10 +27,11 @@ import org.slf4j.Logger;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-public class MobEnchantRandomlyFunction extends LootItemConditionalFunction {
+public class MobEnchantRandomlyFunction extends LootItemConditionalFunction.ContextUser {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	public static final MapCodec<MobEnchantRandomlyFunction> CODEC = RecordCodecBuilder.mapCodec(
 			p_344688_ -> commonFields(p_344688_)
@@ -51,7 +53,7 @@ public class MobEnchantRandomlyFunction extends LootItemConditionalFunction {
 	}
 
 	@Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+	public MapCodec<? extends ContextUser> codec() {
         return CODEC;
 	}
 
@@ -93,6 +95,11 @@ public class MobEnchantRandomlyFunction extends LootItemConditionalFunction {
 
 	public static MobEnchantRandomlyFunction.Builder randomApplicableMobEnchant(HolderLookup.Provider registries) {
 		return randomMobEnchant().withOneOf(registries.lookupOrThrow(MobEnchants.MOB_ENCHANT_REGISTRY).getOrThrow(ModTags.MobEnchantTags.RANDOM_LOOT));
+	}
+
+	@Override
+	public Set<ContextKey<?>> getRequiredParams() {
+		return Set.of();
 	}
 
 	public static class Builder extends LootItemConditionalFunction.Builder<MobEnchantRandomlyFunction.Builder> {

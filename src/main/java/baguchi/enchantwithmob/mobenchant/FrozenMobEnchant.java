@@ -9,6 +9,8 @@ import baguchi.enchantwithmob.utils.MobEnchantUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -32,8 +34,8 @@ public class FrozenMobEnchant extends MobEnchant {
                 if (attachment.hasEnchant() && MobEnchantUtils.findMobEnchantFromHandler(attachment.getMobEnchants(), MobEnchants.FROZEN.key())) {
                     int i = MobEnchantUtils.getMobEnchantLevelFromHandler(attachment.getMobEnchants(), MobEnchants.FROZEN.key());
 
-                    if (livingEntity.getTicksFrozen() < livingEntity.getTicksRequiredToFreeze() && !livingEntity.getType().builtInRegistryHolder().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
-                        livingEntity.setTicksFrozen(livingEntity.getTicksFrozen() + 140 + 80 * i);
+                    if (livingEntity.getTicksFrozen() < livingEntity.getTicksRequiredToFreeze() && !livingEntity.getType().builtInRegistryHolder().is(EntityTypeTags.IMMUNE_TO_FREEZING)) {
+                        livingEntity.addEffect(new MobEffectInstance(MobEffects.FREEZING, 40 + 40 * i));
                     }
                 }
             }

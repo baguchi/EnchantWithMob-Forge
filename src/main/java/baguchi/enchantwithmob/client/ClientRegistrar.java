@@ -7,7 +7,6 @@ import baguchi.enchantwithmob.attachment.MobEnchantAttachment;
 import baguchi.enchantwithmob.client.model.EnchantedWindModel;
 import baguchi.enchantwithmob.client.model.EnchanterModel;
 import baguchi.enchantwithmob.client.overlay.MobEnchantOverlay;
-import baguchi.enchantwithmob.client.render.EnchanterRenderer;
 import baguchi.enchantwithmob.client.render.layer.EnchantLayer;
 import baguchi.enchantwithmob.client.render.layer.EnchantedEyesLayer;
 import baguchi.enchantwithmob.client.render.layer.EnchantedWindLayer;
@@ -15,19 +14,19 @@ import baguchi.enchantwithmob.client.render.layer.SlimeEnchantLayer;
 import baguchi.enchantwithmob.data.resources.registries.MobEnchantEyes;
 import baguchi.enchantwithmob.registry.MobEnchants;
 import baguchi.enchantwithmob.registry.ModAttachments;
-import baguchi.enchantwithmob.registry.ModEntities;
 import baguchi.enchantwithmob.utils.MobEnchantUtils;
 import com.google.common.reflect.Reflection;
 import com.google.common.reflect.TypeToken;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.SlimeRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityReference;
@@ -54,26 +53,12 @@ public class ClientRegistrar {
 					.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
 					.withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
 					.withCull(false).withVertexBinding(0, DefaultVertexFormat.POSITION_TEX).withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false)).build();
-	public static final OitPipelineSet OIT_MOB_ENCHANT_BEAM =
-			OitPipelineSet.builder(EnchantWithMob.prefix("oit_mob_enchant_beam"), RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-							.withLocation(Identifier.fromNamespaceAndPath(EnchantWithMob.MODID, "pipeline/oit_mob_enchant_beam"))
-					.withVertexShader("core/glint").withFragmentShader("core/glint")
-					.withPrimitiveTopology(PrimitiveTopology.QUADS)
-							.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-							.withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-							.withCull(false).withVertexBinding(0, DefaultVertexFormat.POSITION_TEX).withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false)))
-					.build();
-
 
 	@SubscribeEvent
 	public static void registerSetup(FMLClientSetupEvent event) {
 		Reflection.initialize(EnchantRenderTypes.class);
 	}
 
-	@SubscribeEvent
-	public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(ModEntities.ENCHANTER.get(), EnchanterRenderer::new);
-	}
 
 	@SubscribeEvent
 	public static void registerLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -140,7 +125,6 @@ public class ClientRegistrar {
 
 	@SubscribeEvent
 	public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-		event.registerPipeline(MOB_ENCHANT_BEAM);
-		event.registerOitPipelineSet(OIT_MOB_ENCHANT_BEAM);
+		event.registerStaticPipeline(MOB_ENCHANT_BEAM, RenderPassLayouts.COLOR_DEPTH);
 	}
 }

@@ -125,11 +125,11 @@ public class BouncyMobEnchant extends MobEnchant {
             entity.needsSync = true;
             Vec3 deltaMovement = entity.getDeltaMovement();
             horizontalPower *= 0.4F;
-            horizontalPower = Mth.clamp(horizontalPower, -128.0F, 128.0F);
-            verticalPower = Mth.clamp(verticalPower, -128.0F, 128.0F);
+            horizontalPower = Math.clamp(horizontalPower, -128.0F, 128.0F);
+            verticalPower = Math.clamp(verticalPower, -128.0F, 128.0F);
             Vec3 horizontalKnockback = new Vec3(event.getOriginalRatioX(), 0.0, event.getOriginalRatioZ()).normalize().scale(horizontalPower);
             entity.setDeltaMovement(deltaMovement.x - horizontalKnockback.x, deltaMovement.y + verticalPower * 1.2, deltaMovement.z - horizontalKnockback.z);
-            entity.playSound(SoundEvents.SLIME_BLOCK_HIT);
+            entity.playSound(SoundEvents.SLIME_BLOCK.hitSound().get());
 
         });
     }
