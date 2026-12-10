@@ -8,16 +8,16 @@ import net.minecraft.client.particle.TrialSpawnerDetectionParticle;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ModParticleSpriteSets {
-    public static final DeferredClientRegister.ParticleProviders PARTICLE_SPRITE_SETS = new DeferredClientRegister.ParticleProviders(EnchantWithMob.MODID);
+    public static final DependentDeferredRegister.ParticleProviders PARTICLE_SPRITE_SETS = DependentDeferredRegister.createParticleProviders(EnchantWithMob.MODID);
     public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<SimpleParticleType>> ENCHANT = register(ModParticles.ENCHANT, TrialSpawnerDetectionParticle.Provider::new);
 
     private static <T extends ParticleOptions> DeferredHolder<ParticleProvider<?>, ParticleProvider<T>> register(
             DeferredHolder<ParticleType<?>, ParticleType<T>> type, ParticleResources.SpriteParticleRegistration<T> provider
     ) {
-        return PARTICLE_SPRITE_SETS.registerSpriteRegistration(type, () -> provider);
+        return PARTICLE_SPRITE_SETS.registerSpriteRegistration(type, provider);
     }
 }
