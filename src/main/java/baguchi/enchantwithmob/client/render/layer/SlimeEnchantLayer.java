@@ -31,12 +31,12 @@ public class SlimeEnchantLayer<T extends LivingEntityRenderState> extends Render
             if (enchanted && !entitylivingbaseIn.isInvisible) {
                 if (mobEnchantType != null) {
                     this.model.setupAnim(entitylivingbaseIn);
-                    submitNodeCollector.submitModel(this.model, entitylivingbaseIn, poseStack, EnchantRenderTypes.MOB_ENCHANT.apply(mobEnchantType.texture()), i, OverlayTexture.NO_OVERLAY, -1,
+                    submitNodeCollector.order(3).submitModel(this.model, entitylivingbaseIn, poseStack, EnchantRenderTypes.MOB_ENCHANT.apply(mobEnchantType.texture()), i, OverlayTexture.NO_OVERLAY, -1,
                             null,
                             entitylivingbaseIn.outlineColor);
                 } else {
                     this.model.setupAnim(entitylivingbaseIn);
-                    submitNodeCollector.submitModel(this.model, entitylivingbaseIn, poseStack, EnchantRenderTypes.MOB_ENCHANT.apply(ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR), i, OverlayTexture.NO_OVERLAY, -1,
+                    submitNodeCollector.order(3).submitModel(this.model, entitylivingbaseIn, poseStack, EnchantRenderTypes.MOB_ENCHANT.apply(ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR), i, OverlayTexture.NO_OVERLAY, -1,
                             null,
                             entitylivingbaseIn.outlineColor);
                 }

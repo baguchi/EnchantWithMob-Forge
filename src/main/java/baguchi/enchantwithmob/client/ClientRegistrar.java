@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.SlimeRenderer;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.Holder;
@@ -70,8 +71,10 @@ public class ClientRegistrar {
 	public static void registerEntityRenders(EntityRenderersEvent.AddLayers event) {
 		event.getContext().getEntityRenderDispatcher().getPlayerRenderers().forEach((model, player) ->
 		{
-			((LivingEntityRenderer<?, ?, ?>) player).addLayer(new EnchantLayer(event.getPlayerRenderer(model)));
-			((LivingEntityRenderer<?, ?, ?>) player).addLayer(new EnchantedWindLayer(event.getPlayerRenderer(model), event.getEntityModels()));
+			if (player instanceof AvatarRenderer r) {
+				r.addLayer(new EnchantLayer(r));
+				r.addLayer(new EnchantedWindLayer(r, event.getEntityModels()));
+			}
 		});
 		event.getEntityTypes().forEach(entityType -> {
 			if (event.getRenderer(entityType) instanceof SlimeRenderer r) {
